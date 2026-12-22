@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій перший мільйон: мистецтво інвестування • 8 клас</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        html {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 50%, #fefce8 100%);
+            color: #0f172a;
+        }
+
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .border-3 {
+            border-width: 3px;
+        }
+
+        #app-header {
+            padding: 6px 18px;
+            gap: 6px;
+            font-size: 16px;
+            background: linear-gradient(90deg, #064e3b 0%, #065f46 65%, #0f2922 100%);
+        }
+        #app-header .hdr-logo { width: 38px; height: 38px; border-radius: 10px; }
+        #app-header .hdr-logo svg { width: 28px; height: 28px; }
+        #app-header .hdr-title { font-size: 19px; line-height: 1.2; }
+        #app-header .hdr-student { font-size: 13px; }
+        #app-header .hdr-pill { font-size: 14px; padding: 4px 12px; border-radius: 10px; }
+        #app-header .hdr-ctrl { font-size: 14px; padding: 4px 8px; border-radius: 8px; }
+        #app-header .hdr-progress { height: 6px; margin-top: 2px; }
+
+        #slide-viewport {
+            padding: 8px 18px;
+            overflow: hidden;
+        }
+
+        #lesson-footer {
+            padding: 8px 20px;
+            gap: 12px;
+            font-size: 16px;
+            background: #ffffff;
+        }
+        #footer-hint { font-size: 15px; }
+        #next-btn {
+            font-size: 18px;
+            padding: 8px 26px;
+            border-radius: 14px;
+            gap: 10px;
+        }
+
+        @media (max-width: 640px) {
+            #app-header { padding: 6px 12px; }
+            #app-header .hdr-title { font-size: 16px; }
+            #app-header .hdr-pill { font-size: 12px; padding: 3px 8px; }
+            #slide-viewport { padding: 8px 10px; }
+            #lesson-footer { padding: 8px 14px; }
+            #footer-hint { font-size: 13px; }
+            #next-btn { font-size: 16px; padding: 8px 20px; }
+        }
+
+        .slide-card {
+            background: #ffffff;
+            border: 3px solid #6ee7b7;
+            box-shadow: 0 18px 36px -12px rgba(6, 78, 59, 0.16);
+            animation: slideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(24px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .quote-window {
+            background: #ffffff;
+            border: 2px solid #047857;
+            box-shadow: 4px 4px 0px #fde68a;
+        }
+
+        .accent-bubble {
+            background: #fffbeb;
+            border: 3px solid #d97706;
+        }
+
+        /* Плавні інтерактивні кнопки без анімації font-size для точного автомасштабу */
+        .btn-interactive {
+            transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+        }
+        .btn-interactive:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .btn-interactive:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .chart-box {
+            position: relative;
+            width: 100%;
+            height: 250px;
+        }
+        .chart-box-sm {
+            position: relative;
+            width: 100%;
+            height: 215px;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen flex flex-col overflow-hidden">
+
+    <!-- Верхня панель статусу та прогресу -->
+    <header id="app-header" class="border-b-4 border-amber-400 flex flex-wrap items-center justify-between shrink-0 shadow-sm z-20">
+        <div class="flex items-center" style="gap: 12px;">
+            <div class="hdr-logo hidden sm:flex items-center justify-center bg-emerald-950 border-2 border-amber-400 shrink-0">
+                <svg viewBox="0 0 64 64" aria-label="Мій перший мільйон">
+                    <circle cx="32" cy="32" r="23" fill="#065f46" stroke="#fbbf24" stroke-width="3.5"/>
+                    <circle cx="32" cy="32" r="17" fill="none" stroke="#fde047" stroke-width="1.5" stroke-dasharray="3 2"/>
+                    <polyline points="20,39 28,31 34,35 44,23" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polygon points="46,21 38,22 44,29" fill="#fde047"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="hdr-title font-black text-white">
+                    Мій перший мільйон: мистецтво інвестування
+                </h1>
+                <p id="header-student-name" class="hdr-student font-bold text-amber-300 hidden"></p>
+            </div>
+        </div>
+
+        <div class="flex items-center" style="gap: 10px;">
+            <span id="slide-counter" class="hdr-pill bg-emerald-950/90 border-2 border-emerald-400 text-emerald-100 font-black">
+                Слайд 1 / 21
+            </span>
+            <span id="score-pill" class="hdr-pill bg-amber-300 border-2 border-amber-500 text-slate-950 font-black">
+                <i class="fa-solid fa-coins text-amber-800" style="margin-right: 4px;"></i><span id="score-val">0</span> / 12
+            </span>
+            <button onclick="toggleFullscreen()" class="hdr-ctrl hidden md:flex text-amber-200 hover:text-white bg-emerald-950/90 hover:bg-emerald-800 transition border-2 border-amber-400/70" style="padding: 7px 10px;" title="На весь екран">
+                <i class="fas fa-expand"></i>
+            </button>
+        </div>
+
+        <div class="hdr-progress w-full bg-emerald-950 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400 transition-all duration-300" style="width: 5%;"></div>
+        </div>
+    </header>
+
+    <!-- Основна сцена слайда -->
+    <main id="slide-viewport" class="flex-grow flex items-center justify-center">
+        <div id="slide-container" class="w-full max-w-[1720px]"></div>
+    </main>
+
+    <!-- Нижня панель навігації -->
+    <footer id="lesson-footer" class="border-t-2 border-emerald-200 flex items-center justify-between shrink-0 z-20">
+        <div id="footer-hint" class="font-bold text-slate-600 flex items-center" style="gap: 8px;"></div>
+        <button id="next-btn" onclick="goNextSlide()" class="btn-interactive bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-black shadow-md flex items-center shrink-0">
+            <span id="next-btn-label">Розпочати заняття</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. ГЛОБАЛЬНИЙ СТАН НАВЧАЛЬНОГО СЕРВІСУ
+           ========================================================================= */
+        const state = {
+            currentSlide: 0,
+            firstName: '',
+            lastName: '',
+            score: 0,
+            maxScore: 12,
+            answeredSlides: {}
+        };
+
+        let activeCharts = [];
+
+        function destroyCharts() {
+            activeCharts.forEach(ch => {
+                try { ch.destroy(); } catch (_) {}
+            });
+            activeCharts = [];
+        }
+
+        /* =========================================================================
+           2. СЛАЙДИ З ПРЕЗЕНТАЦІЇ PDF + ІНТЕРАКТИВНІ ЗАВДАННЯ (12 БАЛІВ)
+           ========================================================================= */
+        const slides = [
+            /* 1. Титульний слайд */
+            {
+                type: 'intro',
+                render: () => `
+                    <div class="slide-card w-full rounded-3xl p-5 sm:p-7 flex flex-col gap-5">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                            <div class="lg:col-span-7 space-y-2.5 text-center lg:text-left">
+                                <span class="inline-block bg-emerald-100 text-emerald-950 border border-emerald-500 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                    Фінансова грамотність • 8 клас • За матеріалами PDF
+                                </span>
+                                <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 leading-tight">
+                                    Мій перший мільйон:
+                                    <span class="block text-emerald-700 text-2xl sm:text-3xl md:text-4xl mt-1.5">мистецтво інвестування</span>
+                                </h2>
+                                <p class="text-lg sm:text-xl font-bold text-slate-600">
+                                    Як перетворити 10 000 грн на великий капітал. Точні графіки, малюнки, вікторини та 12 балів у підсумку!
+                                </p>
+                                <div class="quote-window rounded-2xl px-4 py-2.5 text-lg sm:text-xl font-extrabold italic text-emerald-950 inline-block">
+                                    «Інвестування — це не гра в удачу, це стратегія терпіння»
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 flex justify-center">
+                                <svg viewBox="0 0 360 230" class="w-full max-w-[25rem] h-auto select-none" aria-label="Монети та банкноти зростання">
+                                    <defs>
+                                        <linearGradient id="bgCoin" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#d1fae5"/>
+                                            <stop offset="100%" stop-color="#fef3c7"/>
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="8" y="8" width="344" height="214" rx="24" fill="url(#bgCoin)" stroke="#10b981" stroke-width="3"/>
+                                    <rect x="44" y="148" width="272" height="44" rx="10" fill="#ffffff" stroke="#047857" stroke-width="2.5"/>
+                                    <rect x="54" y="138" width="252" height="44" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+                                    <text x="180" y="166" text-anchor="middle" font-size="16" font-weight="900" fill="#065f46">10 000 грн → КАПІТАЛ</text>
+                                    <!-- Стопки монет -->
+                                    <g fill="#fbbf24" stroke="#b45309" stroke-width="2">
+                                        <ellipse cx="105" cy="134" rx="28" ry="8"/>
+                                        <ellipse cx="105" cy="126" rx="28" ry="8"/>
+                                        <ellipse cx="105" cy="118" rx="28" ry="8"/>
+                                        <ellipse cx="180" cy="134" rx="30" ry="8"/>
+                                        <ellipse cx="180" cy="124" rx="30" ry="8"/>
+                                        <ellipse cx="180" cy="114" rx="30" ry="8"/>
+                                        <ellipse cx="180" cy="104" rx="30" ry="8"/>
+                                        <ellipse cx="180" cy="94" rx="30" ry="8"/>
+                                        <ellipse cx="255" cy="134" rx="28" ry="8"/>
+                                        <ellipse cx="255" cy="125" rx="28" ry="8"/>
+                                        <ellipse cx="255" cy="116" rx="28" ry="8"/>
+                                    </g>
+                                    <!-- Стрілка росту -->
+                                    <polyline points="68,78 135,58 195,68 288,28" fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <polygon points="296,24 277,25 286,39" fill="#059669"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 border-3 border-emerald-600 rounded-3xl p-4 sm:p-5 space-y-3">
+                            <h3 class="text-xl sm:text-2xl font-black text-emerald-950 flex items-center gap-3">
+                                <i class="fa-solid fa-user-graduate text-amber-600"></i>
+                                Введи своє ім’я та прізвище перед початком:
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inp-firstname" class="block text-base sm:text-lg font-extrabold text-slate-800 mb-1">Ім’я:</label>
+                                    <input id="inp-firstname" type="text" value="${escapeHtml(state.firstName)}"
+                                           oninput="handleNameInput()"
+                                           class="w-full text-xl sm:text-2xl font-bold px-4 py-2.5 rounded-2xl border-2 border-emerald-600 bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-200 outline-none transition">
+                                </div>
+                                <div>
+                                    <label for="inp-lastname" class="block text-base sm:text-lg font-extrabold text-slate-800 mb-1">Прізвище:</label>
+                                    <input id="inp-lastname" type="text" value="${escapeHtml(state.lastName)}"
+                                           oninput="handleNameInput()"
+                                           class="w-full text-xl sm:text-2xl font-bold px-4 py-2.5 rounded-2xl border-2 border-emerald-600 bg-white focus:border-amber-500 focus:ring-4 focus:ring-amber-200 outline-none transition">
+                                </div>
+                            </div>
+                            <div id="intro-error" class="hidden bg-rose-100 border-2 border-rose-400 text-rose-900 font-bold text-base sm:text-lg px-4 py-2 rounded-xl">
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i>Будь ласка, введи і своє ім’я, і прізвище, щоб розпочати!
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* 2. Теорія: Стартовий капітал та «Пастка споживання» */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-emerald-100 pb-2.5">
+                            <h2 class="text-2xl sm:text-4xl font-black text-emerald-900">
+                                Стартовий капітал та «Пастка споживання»
+                            </h2>
+                            <span class="bg-amber-100 text-amber-950 border border-amber-400 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                10 000 грн — вибір за тобою
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+                            <div class="bg-rose-50 border-2 border-rose-400 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                                <div class="flex items-center gap-3">
+                                    <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0" aria-label="Пастка споживання">
+                                        <rect x="8" y="12" width="48" height="40" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+                                        <path d="M22 40 L42 24 M42 40 L22 24" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+                                    </svg>
+                                    <h3 class="text-xl sm:text-2xl font-black text-rose-950">Витратити на речі</h3>
+                                </div>
+                                <p class="text-lg sm:text-xl font-bold text-slate-800">
+                                    Брендові кросівки, ігрові приставки, гаджети — їхня вартість падає майже до нуля за 2–3 роки.
+                                </p>
+                            </div>
+
+                            <div class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                                <div class="flex items-center gap-3">
+                                    <svg viewBox="0 0 64 64" class="w-14 h-14 shrink-0" aria-label="Вкласти в активи">
+                                        <rect x="8" y="12" width="48" height="40" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+                                        <polyline points="18,40 28,30 35,35 47,21" fill="none" stroke="#047857" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <h3 class="text-xl sm:text-2xl font-black text-emerald-950">Вкласти в активи</h3>
+                                </div>
+                                <p class="text-lg sm:text-xl font-bold text-slate-800">
+                                    Акції, облігації, золото — їхня вартість зростає та приносить дохід.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="accent-bubble rounded-2xl p-3.5 text-center text-lg sm:text-2xl font-black text-slate-900">
+                            Уяви: тобі подарували 10 000 грн. Через 5 років приставка застаріє, а капітал може подвоїтися. Що обереш ти?
+                        </div>
+                    </div>
+                `
+            },
+
+            /* 3. Завдання 1/12 */
+            {
+                type: 'choice',
+                taskNum: 1,
+                topicLabel: 'Пастка споживання та стартовий капітал',
+                question: 'Тобі подарували 10 000 грн. Яке рішення найкраще допомагає уникнути «пастки споживання»?',
+                options: [
+                    'Направити більшу частину суми в активи (ОВДП, індексні фонди, золото), а не в речі, що швидко знецінюються',
+                    'Витратити всі 10 000 грн на лімітовані кросівки, щоб перепродати їх через 5 років дорожче',
+                    'Взяти ще один кредит під високі відсотки для купівлі найдорожчого смартфона',
+                    'Зберігати готівку під матрацом без захисту від інфляції'
+                ],
+                correct: 0,
+                explanation: 'Гаджети та одяг зазвичай швидко втрачають цінність, тоді як активи здатні зберігати й примножувати капітал.'
+            },
+
+            /* 4. Теорія: Активи та Пасиви */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-emerald-900">
+                                Активи та Пасиви: головне правило
+                            </h2>
+                            <span class="bg-emerald-100 text-emerald-950 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                Контекст вирішує все!
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 space-y-2">
+                                <h3 class="text-xl sm:text-2xl font-black text-emerald-950 flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-trend-up text-emerald-700"></i>
+                                    АКТИВИ — кладуть гроші у кишеню
+                                </h3>
+                                <ul class="text-lg sm:text-xl font-bold text-slate-800 space-y-1">
+                                    <li>• акції та індексні фонди</li>
+                                    <li>• облігації (ОВДП)</li>
+                                    <li>• нерухомість в оренду</li>
+                                    <li>• підробіток на мопеді (доставка піци)</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-rose-50 border-2 border-rose-400 rounded-2xl p-4 space-y-2">
+                                <h3 class="text-xl sm:text-2xl font-black text-rose-950 flex items-center gap-2">
+                                    <i class="fa-solid fa-arrow-trend-down text-rose-600"></i>
+                                    ПАСИВИ — виймають гроші з кишені
+                                </h3>
+                                <ul class="text-lg sm:text-xl font-bold text-slate-800 space-y-1">
+                                    <li>• підписки на ігри</li>
+                                    <li>• дорогі гаджети для статусу</li>
+                                    <li>• споживчі кредити</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="accent-bubble rounded-2xl p-3 text-center text-lg sm:text-xl font-black text-slate-900">
+                            Мопед для розваг — пасив. Мопед, на якому ти розвозиш піцу й заробляєш — актив!
+                        </div>
+                    </div>
+                `
+            },
+
+            /* 5. Завдання 2/12 (Класифікація активів і пасивів) */
+            {
+                type: 'classify',
+                taskNum: 2,
+                topicLabel: 'Класифікація активів і пасивів',
+                question: 'Розподіли позиції з презентації на Активи або Пасиви (з урахуванням контексту):',
+                items: [
+                    { text: 'ОВДП України (15–17% річних)', correct: 'asset' },
+                    { text: 'Щомісячні підписки на ігри', correct: 'liability' },
+                    { text: 'Мопед для доставки піци у вільний час', correct: 'asset' },
+                    { text: 'Споживчий кредит на гаджет', correct: 'liability' }
+                ],
+                explanation: 'Активи приносять дохід або примножують капітал, а пасиви створюють регулярні витрати.'
+            },
+
+            /* 6. Теорія: ОВДП — Надійний фундамент */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-emerald-900">
+                                ОВДП — Надійний фундамент
+                            </h2>
+                            <span class="bg-amber-100 text-amber-950 border border-amber-400 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                15–17% річних • 0% податків
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                            <div class="lg:col-span-7 space-y-2.5 text-lg sm:text-xl font-bold text-slate-800">
+                                <p>Облігації внутрішньої державної позики — це позика державі Україна з гарантованим доходом.</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-3 text-center">
+                                        <div class="text-2xl font-black text-emerald-800">15–17%</div>
+                                        <div class="text-sm font-extrabold text-slate-700">річних</div>
+                                    </div>
+                                    <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-3 text-center">
+                                        <div class="text-2xl font-black text-amber-700">0%</div>
+                                        <div class="text-sm font-extrabold text-slate-700">податків</div>
+                                    </div>
+                                    <div class="bg-slate-50 border-2 border-slate-400 rounded-xl p-3 text-center">
+                                        <div class="text-lg font-black text-slate-900">Підтримка</div>
+                                        <div class="text-sm font-extrabold text-slate-700">економіки України</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 flex justify-center">
+                                <svg viewBox="0 0 280 185" class="w-full max-w-[20rem] h-auto" aria-label="Державний щит ОВДП">
+                                    <rect x="10" y="10" width="260" height="165" rx="20" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
+                                    <path d="M140 28 L195 48 V98 C195 132 168 152 140 162 C112 152 85 132 85 98 V48 Z" fill="#065f46" stroke="#fbbf24" stroke-width="3"/>
+                                    <text x="140" y="92" text-anchor="middle" font-size="22" font-weight="900" fill="#fde047">ОВДП</text>
+                                    <text x="140" y="118" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">0% податку</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* 7. Завдання 3/12 */
+            {
+                type: 'choice',
+                taskNum: 3,
+                topicLabel: 'ОВДП та оцінка ризику',
+                question: 'Держава пропонує ОВДП під 15–17% річних (0% податків), а сусід обіцяє 50% на «супер-бізнес». Який висновок правильний?',
+                options: [
+                    'Обіцянка 50% зазвичай означає набагато вищий ризик втрати капіталу; безпека інколи важливіша за надприбуток',
+                    'Пропозиція сусіда завжди надійніша, бо число 50 більше за 15',
+                    'ОВДП не підтримують економіку України і мають подвійне оподаткування',
+                    'Ризик інвестицій завжди дорівнює нулю незалежно від дохідності'
+                ],
+                correct: 0,
+                explanation: 'Вища обіцяна дохідність поза регульованим ринком часто свідчить про підвищений ризик.'
+            },
+
+            /* 8. Теорія: S&P 500 */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-emerald-900">
+                                S&P 500 — Стати співвласником світу
+                            </h2>
+                            <span class="bg-emerald-100 text-emerald-950 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                ~10% річних за 50 років
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-lg font-bold">
+                            <div class="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-4">
+                                <div class="text-xl font-black text-emerald-950 mb-1">500 компаній США</div>
+                                <p class="text-slate-800">Apple, Google, Amazon, Tesla та інші — в одному кошику.</p>
+                            </div>
+                            <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4">
+                                <div class="text-xl font-black text-amber-950 mb-1">Диверсифікація</div>
+                                <p class="text-slate-800">Якщо одна компанія збанкрутує, інші 499 продовжать працювати.</p>
+                            </div>
+                            <div class="bg-slate-50 border-2 border-slate-400 rounded-2xl p-4">
+                                <div class="text-xl font-black text-slate-900 mb-1">Доступність</div>
+                                <p class="text-slate-800">Через ETF інвестування можливе навіть із малих сум.</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* 9. Завдання 4/12 */
+            {
+                type: 'choice',
+                taskNum: 4,
+                topicLabel: 'Індекс S&P 500 та диверсифікація',
+                question: 'Що надійніше з погляду диверсифікації: акції лише однієї компанії чи індекс S&P 500 через ETF?',
+                options: [
+                    'Індекс S&P 500, адже він охоплює 500 великих компаній і зменшує вплив проблем одного бізнесу',
+                    'Акції однієї компанії, бо вона ніколи не може впасти в ціні',
+                    'Обидва варіанти однакові, адже дохідність завжди фіксована законом',
+                    'Жоден з варіантів не підходить для довгострокового зростання'
+                ],
+                correct: 0,
+                explanation: 'Індексний кошик розподіляє ризик між сотнями компаній.'
+            },
+
+            /* 10. Теорія: Золото та Криптовалюти */
+            {
+                type: 'theory',
+                render: () => `
+                    <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3.5">
+                        <h2 class="text-2xl sm:text-4xl font-black text-emerald-900">
+                            Золото (фінансова броня) vs Криптовалюти (ризик)
+                        </h2>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 space-y-2">
+                                <h3 class="text-2xl font-black text-amber-950">Золото — ~3 450 грн / г</h3>
+                                <p class="text-lg font-bold text-slate-800">Не дає щомісячного доходу, але захищає від інфляції. Рекомендована частка: <strong>10–15%</strong>.</p>
+                            </div>
+                            <div class="bg-slate-900 text-white border-2 border-cyan-400 rounded-2xl p-4 space-y-2">
+                                <h3 class="text-2xl font-black text-cyan-300">Криптовалюти — територія ризику</h3>
+                                <p class="text-lg font-bold text-slate-200">Можуть вирости на 100% або впасти на 90%. Рекомендована частка: <strong>не більше 5%</strong> (з 10 000 грн — 500 грн).</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* 11. Завдання 5/12 */
+            {
+                type: 'choice',
+                taskNum: 5,
+                topicLabel: 'Ризики криптовалют та контроль емоцій',
+                question: 'Блогер у TikTok рекламує «DoggyCoin», і ти вкладаєш усе. Вранці монета коштує 0. Яке правило ти порушив?',
+                options: [
+                    'Правило обмеження ризику та диверсифікації (не вкладати все в один хайповий актив; для крипти — до 5%)',
+                    'Правило «купуй лише після завершення тренду»',
+                    'Правило ведення обліку витрат у таблиці',
+                    'Жодного правила, адже TikTok гарантує прибуток'
+                ],
+                correct: 0,
+                explanation: 'Високоволатильні монети можуть знецінитися миттєво, тому критично обмежувати їхню частку в портфелі.'
+            },
+
+            /* 12. Теорія + Точний графік: Магія складного відсотка (PDF сторінка 8) */
+            {
+                type: 'theory',
+                onMount: () => renderCompoundChart(),
+                render: () => `
+                    <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-emerald-900">
+                                Магія складного відсотка: 10 000 грн під 15%
+                            </h2>
+                            <span class="bg-emerald-100 text-emerald-950 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                Через 10 років: 40 455 грн
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                            <div class="lg:col-span-8 bg-slate-50 border-2 border-emerald-300 rounded-2xl p-3">
+                                <div class="chart-box">
+                                    <canvas id="compoundChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-4 space-y-2.5 text-lg font-bold text-slate-800">
+                                <div class="bg-emerald-50 border-2 border-emerald-400 rounded-xl p-3">
+                                    Відсотки нараховуються на відсотки, і капітал росте прискорено.
+                                </div>
+                                <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-3">
+                                    Хто почав відкладати по 500 грн з 14 років vs 1000 грн з 25 років: <strong>час працює на того, хто почав раніше</strong>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* 13. Завдання 6/12 (Точний розрахунок за графіком PDF) */
+            {
+                type: 'finance_calc',
+                taskNum: 6,
+                topicLabel: 'Розрахунки за графіком складного відсотка',
+                prompt: 'За графіком із PDF (10 000 грн під 15% річних без додаткових вкладень):',
+                scenarioLines: [
+                    '• Старт: 10 000 грн',
+                    '• 6 років: ~23 100 грн',
+                    '• 10 років: 40 455 грн'
+                ],
+                q1Label: '1. На скільки гривень (округлено до сотень) зросте капітал за 10 років (40 500 − 10 000)?',
+                q1Correct: 30500,
+                q2Label: '2. Скільки гривень становить 5% ліміт на криптовалюту від початкових 10 000 грн?',
+                q2Correct: 500,
+                explanation: 'Зростання становить приблизно 30 500 грн (точніше 30 455 грн), а 5% від 10 000 грн — це 500 грн.'
+            },
+
+            /* 14. Теорія + Точний графік: Диверсифікація портфеля (PDF сторінка 9) */
+            {
+                type: 'theory',
+                onMount: () => renderPortfolioChart(),
+                render: () => `
+                    <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-emerald-900">
+                                Диверсифікація — Золоте правило
+                            </h2>
+                            <span class="bg-amber-100 text-amber-950 font-black text-base sm:text-lg px-4 py-1 rounded-full">
+                                «Не клади всі яйця в один кошик»
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                            <div class="lg:col-span-5 bg-amber-50/70 border-2 border-amber-300 rounded-2xl p-3">
+                                <div class="chart-box-sm">
+                                    <canvas id="portfolioChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-7 space-y-2 text-lg font-bold text-slate-800">
+                                <div class="bg-emerald-50 border border-emerald-400 rounded-xl p-2.5">
+                                    <strong>5 000 грн — ОВДП</strong> (стабільність, 15–17% річних)
+                                </div>
+                                <div class="bg-sky-50 border border-sky-400 rounded-xl p-2.5">
+                                    <strong>3 500 грн — Акції / Валюта</strong> (S&P 500 ETF або валюта)
+                                </div>
+                                <div class="bg-amber-50 border border-amber-400 rounded-xl p-2.5">
+                                    <strong>1 500 грн — Золото / Крипто</strong> (захист і шанс)
+                                </div>
+                                <div class="accent-bubble rounded-xl p-2.5 text-slate-900">
+                                    Перевірка: ОВДП +15%, золото +10%, крипта −50% → загальний результат усе одно в плюсі!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+
+            /* 15. Завдання 7/12 */
+            {
+                type: 'choice',
+                taskNum: 7,
+                topicLabel: 'Диверсифікація портфеля на 10 000 грн',
+                question: 'У портфелі 5 000 грн в ОВДП (+15% = 750 грн), 3 500 грн в акціях (+10% = 350 грн) і 1 500 грн у крипті (−50% = −750 грн). Який чистий результат?',
+                options: [
+                    '+350 грн (портфель у плюсі завдяки диверсифікації)',
+                    '−750 грн (портфель у глибокому мінусі)',
+                    '0 грн (без змін)',
+                    '+1 500 грн'
+                ],
+                correct: 0,
+                explanation: '750 + 350 − 750 = +350 грн. Диверсифікація врятувала капітал від провалу одного активу.'
+            },
+
+            /* 16. Завдання 8/12 */
+            {
+                type: 'choice',
+                taskNum: 8,
+                topicLabel: 'Частка активів у портфелі з PDF',
+                question: 'Яку частку від 10 000 грн становить позиція ОВДП (5 000 грн) у прикладі з презентації?',
+                options: ['50%', '35%', '15%', '5%'],
+                correct: 0,
+                explanation: '5 000 / 10 000 = 0,50, тобто 50% портфеля.'
+            },
+
+            /* 17. Завдання 9/12 */
+            {
+                type: 'choice',
+                taskNum: 9,
+                topicLabel: 'Рекомендована частка золота',
+                question: 'Яка рекомендована частка золота в інвестиційному портфелі за матеріалами PDF?',
+                options: ['10–15%', '80–90%', '0%', '50–60%'],
+                correct: 0,
+                explanation: 'У презентації зазначено рекомендовану частку золота 10–15% від загального капіталу.'
+            },
+
+            /* 18. Завдання 10/12 */
+            {
+                type: 'choice',
+                taskNum: 10,
+                topicLabel: 'Кроки плану дій на завтра',
+                question: 'Який порядок кроків наведено на останньому слайді PDF «Твій план дій на завтра»?',
+                options: [
+                    'Крок 1: Облік витрат → Крок 2: Відкладай 10% → Крок 3: Навчайся щодня',
+                    'Крок 1: Бери кредит → Крок 2: Купуй гаджети → Крок 3: Забувай про облік',
+                    'Крок 1: Вкладай усе в меми → Крок 2: Не читай книг → Крок 3: Чекай дива',
+                    'Крок 1: Витрачай 100% → Крок 2: Позичай у друзів → Крок 3: Не рахуй'
+                ],
+                correct: 0,
+                explanation: 'Контроль витрат, регулярне відкладання мінімум 10% і щоденне навчання — основа фінансового зростання.'
+            },
+
+            /* 19. Завдання 11/12 */
+            {
+                type: 'choice',
+                taskNum: 11,
+                topicLabel: 'Правило 10% від доходів',
+                question: 'Ти отримав 2 000 грн за допомогу з проєктом. Скільки мінімально варто відкласти за правилом «Крок 2»?',
+                options: ['200 грн', '20 грн', '1 900 грн', '0 грн'],
+                correct: 0,
+                explanation: '10% від 2 000 грн становить 200 грн.'
+            },
+
+            /* 20. Завдання 12/12 */
+            {
+                type: 'choice',
+                taskNum: 12,
+                topicLabel: 'Головна ідея інвестування',
+                question: 'Хто зазвичай досягає фінансового успіху за висновком презентації?',
+                options: [
+                    'Ті, хто розумно витрачає, веде облік, відкладає та інвестує з терпінням',
+                    'Ті, хто лише сподівається на випадковий виграш',
+                    'Ті, хто ігнорує ризики та інфляцію',
+                    'Ті, хто купує пасиви в борг'
+                ],
+                correct: 0,
+                explanation: 'Справжній капітал будується системністю, дисципліною та часом.'
+            },
+
+            /* 21. Підсумковий слайд (12 балів) */
+            {
+                type: 'summary',
+                render: () => buildSummarySlide()
+            }
+        ];
+
+        /* =========================================================================
+           3. ГРАФІКИ CHART.JS (ТОЧНІ ДАНІ З PDF)
+           ========================================================================= */
+        function renderCompoundChart() {
+            const canvas = document.getElementById('compoundChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+            const ch = new Chart(canvas.getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: ['Старт', '2 роки', '4 роки', '6 років', '8 років', '10 років'],
+                    datasets: [{
+                        label: '10 000 грн під 15% річних (грн)',
+                        data: [10000, 13225, 17490, 23131, 30590, 40455],
+                        borderColor: '#047857',
+                        backgroundColor: 'rgba(16, 185, 129, 0.18)',
+                        borderWidth: 4,
+                        fill: true,
+                        tension: 0.3,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#f59e0b',
+                        pointBorderColor: '#064e3b',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { labels: { font: { weight: 'bold', size: 14 } } } },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 8000,
+                            ticks: { callback: v => (v / 1000) + 'k' }
+                        }
+                    }
+                }
+            });
+            activeCharts.push(ch);
+        }
+
+        function renderPortfolioChart() {
+            const canvas = document.getElementById('portfolioChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+            const ch = new Chart(canvas.getContext('2d'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['ОВДП (5 000 грн)', 'Акції / Валюта (3 500 грн)', 'Золото / Крипто (1 500 грн)'],
+                    datasets: [{
+                        data: [5000, 3500, 1500],
+                        backgroundColor: ['#059669', '#0284c7', '#f59e0b'],
+                        borderWidth: 3,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { font: { weight: 'bold', size: 13 } } } }
+                }
+            });
+            activeCharts.push(ch);
+        }
+
+        /* =========================================================================
+           4. РЕНДЕРИНГ, ЗАВДАННЯ ТА ПІДСУМОК
+           ========================================================================= */
+        function shuffleChoiceSlides() {
+            slides.forEach(slide => {
+                if (slide.type !== 'choice' || !Array.isArray(slide.options)) return;
+                const paired = slide.options.map((text, idx) => ({ text, isCorrect: idx === slide.correct }));
+                for (let i = paired.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [paired[i], paired[j]] = [paired[j], paired[i]];
+                }
+                slide.options = paired.map(p => p.text);
+                slide.correct = paired.findIndex(p => p.isCorrect);
+            });
+        }
+
+        function renderCurrentSlide() {
+            destroyCharts();
+            const slide = slides[state.currentSlide];
+            const container = document.getElementById('slide-container');
+
+            document.getElementById('slide-counter').textContent = `Слайд ${state.currentSlide + 1} / ${slides.length}`;
+            document.getElementById('score-val').textContent = state.score;
+            document.getElementById('progress-bar').style.width = `${Math.round(((state.currentSlide + 1) / slides.length) * 100)}%`;
+
+            if (state.firstName && state.lastName) {
+                const el = document.getElementById('header-student-name');
+                el.textContent = `Учень / учениця 8 класу: ${state.firstName} ${state.lastName}`;
+                el.classList.remove('hidden');
+            }
+
+            if (slide.type === 'choice') container.innerHTML = renderChoiceSlide(slide);
+            else if (slide.type === 'classify') container.innerHTML = renderClassifySlide(slide);
+            else if (slide.type === 'finance_calc') container.innerHTML = renderFinanceCalcSlide(slide);
+            else container.innerHTML = slide.render();
+
+            document.getElementById('slide-viewport').scrollTop = 0;
+
+            if (typeof slide.onMount === 'function') slide.onMount();
+            updateFooterControls();
+            scheduleFit();
+        }
+
+        function renderChoiceSlide(slide) {
+            return `
+                <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-4 border-emerald-400">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-emerald-100 pb-2.5">
+                        <span class="bg-emerald-800 text-amber-300 border border-amber-400 font-black text-base sm:text-lg px-4 py-1 rounded-2xl">
+                            <i class="fa-solid fa-circle-question mr-2"></i>Завдання ${slide.taskNum} із 12
+                        </span>
+                        <span class="bg-amber-100 text-amber-950 font-extrabold text-sm sm:text-base px-4 py-1 rounded-full border border-amber-300">
+                            +1 бал • 1 спроба
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 leading-snug">${escapeHtml(slide.question)}</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        ${slide.options.map((opt, idx) => `
+                            <button id="opt-${idx}" onclick="submitChoice(${idx})"
+                                    class="btn-interactive text-left bg-slate-50 hover:bg-emerald-50 border-3 border-slate-300 hover:border-emerald-500 rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-bold text-slate-900 flex items-center gap-3.5 shadow-sm">
+                                <span class="w-10 h-10 rounded-xl bg-white border-2 border-emerald-600 text-emerald-900 font-black flex items-center justify-center shrink-0 text-xl">
+                                    ${String.fromCharCode(65 + idx)}
+                                </span>
+                                <span>${escapeHtml(opt)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="task-feedback" class="hidden rounded-2xl p-3.5 sm:p-4 space-y-1.5 text-base sm:text-xl font-bold"></div>
+                </div>
+            `;
+        }
+
+        function submitChoice(selectedIdx) {
+            if (state.answeredSlides[state.currentSlide]) return;
+            const slide = slides[state.currentSlide];
+            const isCorrect = selectedIdx === slide.correct;
+            state.answeredSlides[state.currentSlide] = { isCorrect, topicLabel: slide.topicLabel };
+            if (isCorrect) {
+                state.score += 1;
+                document.getElementById('score-val').textContent = state.score;
+            }
+            slide.options.forEach((_, idx) => {
+                const btn = document.getElementById(`opt-${idx}`);
+                btn.disabled = true;
+                if (idx === slide.correct) {
+                    btn.className = 'text-left bg-emerald-100 border-4 border-emerald-500 rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-black text-emerald-950 flex items-center gap-3.5 shadow';
+                } else if (idx === selectedIdx) {
+                    btn.className = 'text-left bg-rose-100 border-4 border-rose-500 rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-bold text-rose-950 flex items-center gap-3.5';
+                } else {
+                    btn.className = 'text-left bg-slate-100 border-2 border-slate-200 rounded-2xl p-3.5 sm:p-4 text-lg sm:text-xl font-bold text-slate-400 flex items-center gap-3.5 opacity-60';
+                }
+            });
+            showTaskFeedback(isCorrect, isCorrect ? 'Правильно! +1 бал!' : 'Неправильно (0 балів).', isCorrect ? null : slide.options[slide.correct], slide.explanation);
+        }
+
+        function renderClassifySlide(slide) {
+            return `
+                <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3.5 border-emerald-500">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-emerald-100 pb-2.5">
+                        <span class="bg-emerald-800 text-amber-300 border border-amber-400 font-black text-base sm:text-lg px-4 py-1 rounded-2xl">
+                            <i class="fa-solid fa-layer-group mr-2"></i>Завдання ${slide.taskNum} із 12
+                        </span>
+                        <span class="bg-amber-100 text-amber-950 font-extrabold text-sm sm:text-base px-4 py-1 rounded-full border border-amber-300">
+                            Класифікація • +1 бал
+                        </span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-900">${escapeHtml(slide.question)}</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        ${slide.items.map((item, idx) => `
+                            <div id="cls-row-${idx}" class="bg-slate-50 border-2 border-slate-300 rounded-xl p-3 flex items-center justify-between gap-2">
+                                <span class="text-base sm:text-lg font-bold text-slate-900">${idx + 1}. ${escapeHtml(item.text)}</span>
+                                <select id="cls-sel-${idx}" class="text-base font-extrabold px-3 py-1.5 rounded-lg border-2 border-emerald-600 bg-white shrink-0">
+                                    <option value="">— Обери —</option>
+                                    <option value="asset">Актив</option>
+                                    <option value="liability">Пасив</option>
+                                </select>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <div id="cls-warn" class="hidden text-rose-700 font-black text-base sm:text-lg">Обери варіант для всіх пунктів!</div>
+                        <button id="cls-submit-btn" onclick="submitClassifyTask()" class="ml-auto btn-interactive bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-400 text-white font-black text-base sm:text-lg px-5 py-2 rounded-xl shadow">
+                            Перевірити
+                        </button>
+                    </div>
+                    <div id="task-feedback" class="hidden rounded-2xl p-3.5 sm:p-4 space-y-1.5 text-base sm:text-xl font-bold"></div>
+                </div>
+            `;
+        }
+
+        function submitClassifyTask() {
+            if (state.answeredSlides[state.currentSlide]) return;
+            const slide = slides[state.currentSlide];
+            const chosen = slide.items.map((_, idx) => document.getElementById(`cls-sel-${idx}`).value);
+            if (chosen.some(v => !v)) {
+                document.getElementById('cls-warn').classList.remove('hidden');
+                scheduleFit();
+                return;
+            }
+            document.getElementById('cls-warn').classList.add('hidden');
+            let ok = 0;
+            slide.items.forEach((item, idx) => {
+                const sel = document.getElementById(`cls-sel-${idx}`);
+                const row = document.getElementById(`cls-row-${idx}`);
+                sel.disabled = true;
+                if (sel.value === item.correct) {
+                    ok += 1;
+                    row.className = 'bg-emerald-50 border-2 border-emerald-500 rounded-xl p-3 flex items-center justify-between gap-2';
+                } else {
+                    row.className = 'bg-rose-50 border-2 border-rose-500 rounded-xl p-3 flex items-center justify-between gap-2';
+                }
+            });
+            document.getElementById('cls-submit-btn').disabled = true;
+            const isCorrect = ok === slide.items.length;
+            state.answeredSlides[state.currentSlide] = { isCorrect, topicLabel: slide.topicLabel };
+            if (isCorrect) {
+                state.score += 1;
+                document.getElementById('score-val').textContent = state.score;
+            }
+            showTaskFeedback(isCorrect, isCorrect ? 'Усі пункти вірні! +1 бал!' : `Правильно ${ok} із ${slide.items.length} (0 балів).`, isCorrect ? null : '1, 3 — Актив; 2, 4 — Пасив', slide.explanation);
+        }
+
+        function renderFinanceCalcSlide(slide) {
+            return `
+                <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-3.5 border-emerald-500">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-emerald-100 pb-2.5">
+                        <span class="bg-emerald-800 text-amber-300 border border-amber-400 font-black text-base sm:text-lg px-4 py-1 rounded-2xl">
+                            <i class="fa-solid fa-calculator mr-2"></i>Завдання ${slide.taskNum} із 12
+                        </span>
+                        <span class="bg-amber-100 text-amber-950 font-extrabold text-sm sm:text-base px-4 py-1 rounded-full border border-amber-300">
+                            Розрахунки • +1 бал
+                        </span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-900">${escapeHtml(slide.prompt)}</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                        <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 space-y-1.5 text-lg font-bold text-slate-800">
+                            ${slide.scenarioLines.map(l => `<div>${escapeHtml(l)}</div>`).join('')}
+                        </div>
+                        <div class="lg:col-span-7 bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 space-y-3">
+                            <div>
+                                <label for="fin-q1" class="block text-base sm:text-lg font-black text-emerald-950 mb-1">${escapeHtml(slide.q1Label)}</label>
+                                <input id="fin-q1" type="number" class="w-full text-lg font-mono font-bold px-3.5 py-2 rounded-xl border-2 border-emerald-600 bg-white">
+                            </div>
+                            <div>
+                                <label for="fin-q2" class="block text-base sm:text-lg font-black text-emerald-950 mb-1">${escapeHtml(slide.q2Label)}</label>
+                                <input id="fin-q2" type="number" class="w-full text-lg font-mono font-bold px-3.5 py-2 rounded-xl border-2 border-emerald-600 bg-white">
+                            </div>
+                            <button id="fin-submit-btn" onclick="submitFinanceCalc()" class="w-full btn-interactive bg-emerald-700 hover:bg-emerald-800 disabled:bg-slate-400 text-white font-black text-lg py-2 rounded-xl shadow">
+                                Перевірити розрахунок
+                            </button>
+                        </div>
+                    </div>
+                    <div id="fin-warn" class="hidden bg-amber-100 border-2 border-amber-400 text-amber-950 font-bold text-base px-4 py-2 rounded-xl">Заповни обидва поля!</div>
+                    <div id="task-feedback" class="hidden rounded-2xl p-3.5 sm:p-4 space-y-1.5 text-base sm:text-xl font-bold"></div>
+                </div>
+            `;
+        }
+
+        function submitFinanceCalc() {
+            if (state.answeredSlides[state.currentSlide]) return;
+            const slide = slides[state.currentSlide];
+            const inp1 = document.getElementById('fin-q1');
+            const inp2 = document.getElementById('fin-q2');
+            if (inp1.value.trim() === '' || inp2.value.trim() === '') {
+                document.getElementById('fin-warn').classList.remove('hidden');
+                scheduleFit();
+                return;
+            }
+            document.getElementById('fin-warn').classList.add('hidden');
+            const v1 = Number(inp1.value.trim());
+            const v2 = Number(inp2.value.trim());
+            const isCorrect = v1 === slide.q1Correct && v2 === slide.q2Correct;
+            state.answeredSlides[state.currentSlide] = { isCorrect, topicLabel: slide.topicLabel };
+            inp1.disabled = true;
+            inp2.disabled = true;
+            document.getElementById('fin-submit-btn').disabled = true;
+            if (isCorrect) {
+                state.score += 1;
+                document.getElementById('score-val').textContent = state.score;
+            }
+            showTaskFeedback(isCorrect, isCorrect ? 'Точний розрахунок! +1 бал!' : 'Є помилка у розрахунках (0 балів).', isCorrect ? null : `${slide.q1Correct} грн та ${slide.q2Correct} грн`, slide.explanation);
+        }
+
+        function showTaskFeedback(isCorrect, heading, correctAnswerText, explanation) {
+            const fb = document.getElementById('task-feedback');
+            fb.classList.remove('hidden');
+            fb.className = isCorrect
+                ? 'bg-emerald-50 border-3 border-emerald-500 text-emerald-950 rounded-2xl p-3.5 sm:p-4 space-y-1.5 text-base sm:text-xl font-bold'
+                : 'bg-rose-50 border-3 border-rose-500 text-rose-950 rounded-2xl p-3.5 sm:p-4 space-y-1.5 text-base sm:text-xl font-bold';
+            fb.innerHTML = `
+                <div class="text-xl sm:text-2xl font-black ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+                    <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'} mr-2"></i>${escapeHtml(heading)}
+                </div>
+                ${correctAnswerText ? `<p class="text-emerald-950 bg-emerald-100 border border-emerald-400 rounded-xl px-3.5 py-1.5"><strong>Правильна відповідь:</strong> ${escapeHtml(correctAnswerText)}</p>` : ''}
+                <p><strong>Пояснення:</strong> ${escapeHtml(explanation)}</p>
+            `;
+            updateFooterControls();
+            scheduleFit();
+        }
+
+        function buildSummarySlide() {
+            const fullName = `${state.firstName} ${state.lastName}`.trim() || 'Учень / учениця 8 класу';
+            const score = state.score;
+            const mistakes = [...new Set(Object.values(state.answeredSlides).filter(a => !a.isCorrect).map(a => a.topicLabel))];
+            let level = score >= 10 ? 'Високий рівень (10–12 балів)' : score >= 7 ? 'Достатній рівень (7–9 балів)' : score >= 4 ? 'Середній рівень (4–6 балів)' : 'Початковий рівень';
+
+            return `
+                <div class="slide-card w-full rounded-3xl p-4 sm:p-6 space-y-4 border-emerald-500">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-4 sm:p-5">
+                        <div class="space-y-1 text-center md:text-left">
+                            <span class="inline-block bg-emerald-800 text-amber-300 font-black text-sm px-3.5 py-0.5 rounded-full uppercase">Сертифікат • 8 клас</span>
+                            <h2 class="text-2xl sm:text-4xl font-black text-slate-900">${escapeHtml(fullName)}</h2>
+                            <div class="text-lg font-black text-emerald-800">${level}</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="bg-white border-4 border-amber-400 rounded-2xl px-6 py-2.5 text-center">
+                                <div class="text-xs font-black text-slate-500 uppercase">Результат</div>
+                                <div class="text-4xl sm:text-5xl font-black text-emerald-800">${score} <span class="text-2xl text-slate-400">/ 12</span></div>
+                            </div>
+                            <button onclick="window.location.reload()" class="btn-interactive bg-emerald-900 hover:bg-emerald-950 text-amber-300 border-2 border-amber-400 font-black text-lg px-5 py-4 rounded-2xl shadow">
+                                <i class="fa-solid fa-rotate-right mr-1"></i>Ще раз
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4">
+                        ${mistakes.length
+                            ? `<p class="text-lg font-black text-amber-950 mb-2">Варто повторити:</p><div class="flex flex-wrap gap-2">${mistakes.map(m => `<span class="bg-white border border-amber-400 px-3 py-1 rounded-lg font-bold">${escapeHtml(m)}</span>`).join('')}</div>`
+                            : `<p class="text-xl font-black text-emerald-900 text-center"><i class="fa-solid fa-crown text-amber-500 mr-2"></i>Максимальні 12 балів! Чудова робота!</p>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleNameInput() {
+            state.firstName = document.getElementById('inp-firstname').value.trim();
+            state.lastName = document.getElementById('inp-lastname').value.trim();
+            const err = document.getElementById('intro-error');
+            if (err && !err.classList.contains('hidden')) {
+                err.classList.add('hidden');
+                scheduleFit();
+            }
+            updateFooterControls();
+        }
+
+        function updateFooterControls() {
+            const slide = slides[state.currentSlide];
+            const nextBtn = document.getElementById('next-btn');
+            const nextLabel = document.getElementById('next-btn-label');
+            const hint = document.getElementById('footer-hint');
+            const footer = document.getElementById('lesson-footer');
+
+            if (slide.type === 'summary') {
+                footer.classList.add('hidden');
+                return;
+            }
+            footer.classList.remove('hidden');
+
+            const isTask = ['choice', 'classify', 'finance_calc'].includes(slide.type);
+            if (slide.type === 'intro') {
+                nextLabel.textContent = 'Розпочати заняття';
+                nextBtn.disabled = false;
+                hint.innerHTML = `<i class="fa-solid fa-circle-info text-emerald-700"></i><span>Введи ім’я та прізвище, щоб розпочати</span>`;
+            } else if (isTask) {
+                const done = Boolean(state.answeredSlides[state.currentSlide]);
+                nextBtn.disabled = !done;
+                nextLabel.textContent = state.currentSlide === slides.length - 2 ? 'До підсумку' : 'Далі';
+                hint.innerHTML = done
+                    ? `<i class="fa-solid fa-circle-check text-emerald-600"></i><span>Відповідь зараховано!</span>`
+                    : `<i class="fa-solid fa-hand text-amber-500"></i><span>Виконай завдання (1 спроба).</span>`;
+            } else {
+                nextLabel.textContent = 'Далі';
+                nextBtn.disabled = false;
+                hint.innerHTML = `<i class="fa-solid fa-book-open text-emerald-700"></i><span>Ознайомся з матеріалом і натисни «Далі»</span>`;
+            }
+        }
+
+        function goNextSlide() {
+            const slide = slides[state.currentSlide];
+            if (slide.type === 'intro') {
+                const fn = document.getElementById('inp-firstname').value.trim();
+                const ln = document.getElementById('inp-lastname').value.trim();
+                if (!fn || !ln) {
+                    document.getElementById('intro-error').classList.remove('hidden');
+                    scheduleFit();
+                    return;
+                }
+                state.firstName = fn;
+                state.lastName = ln;
+            }
+            if (state.currentSlide < slides.length - 1) {
+                state.currentSlide += 1;
+                renderCurrentSlide();
+            }
+        }
+
+        /* =========================================================================
+           5. АВТОМАТИЧНИЙ МАКСИМАЛЬНИЙ РОЗМІР ШРИФТУ ПІД ЕКРАН (ЯК У ЗРАЗКУ index(1))
+           ========================================================================= */
+        let fitRafId = null;
+        let fitTimers = [];
+
+        function scheduleFit() {
+            fitSlideToViewport();
+            if (fitRafId) cancelAnimationFrame(fitRafId);
+            fitTimers.forEach(t => clearTimeout(t));
+            fitTimers = [];
+
+            fitRafId = requestAnimationFrame(() => {
+                fitSlideToViewport();
+                fitRafId = requestAnimationFrame(() => {
+                    fitSlideToViewport();
+                    fitRafId = null;
+                });
+            });
+
+            fitTimers.push(setTimeout(() => fitSlideToViewport(), 80));
+            fitTimers.push(setTimeout(() => fitSlideToViewport(), 240));
+        }
+
+        function fitSlideToViewport() {
+            const viewport = document.getElementById('slide-viewport');
+            const container = document.getElementById('slide-container');
+            if (!viewport || !container) return;
+
+            const card = container.firstElementChild;
+            if (!card) return;
+
+            const vStyle = window.getComputedStyle(viewport);
+            const padY = parseFloat(vStyle.paddingTop) + parseFloat(vStyle.paddingBottom);
+            const padX = parseFloat(vStyle.paddingLeft) + parseFloat(vStyle.paddingRight);
+            const availH = Math.max(180, viewport.clientHeight - padY - 4);
+            const contentW = Math.max(240, viewport.clientWidth - padX);
+            const scrollBlocks = card.querySelectorAll('.overflow-x-auto');
+
+            viewport.style.overflowY = 'hidden';
+            viewport.classList.add('items-center');
+            viewport.classList.remove('items-start');
+
+            // Бінарний пошук максимально великого базового font-size, за якого слайд повністю вміщається на екрані
+            let low = 8.0;
+            let high = 44.0;
+            let best = low;
+
+            for (let i = 0; i < 16; i++) {
+                const mid = (low + high) / 2;
+                document.documentElement.style.fontSize = mid.toFixed(2) + 'px';
+
+                const cardH = Math.max(card.offsetHeight, card.scrollHeight + 6);
+                const fitsH = cardH <= availH;
+                const fitsW = (card.scrollWidth <= card.clientWidth + 1) && (card.offsetWidth <= contentW + 1);
+
+                let fitsInner = true;
+                if (mid > 12.5) {
+                    for (let j = 0; j < scrollBlocks.length; j++) {
+                        if (scrollBlocks[j].scrollWidth > scrollBlocks[j].clientWidth + 2) {
+                            fitsInner = false;
+                            break;
+                        }
+                    }
+                }
+
+                if (fitsH && fitsW && fitsInner) {
+                    best = mid;
+                    low = mid;
+                } else {
+                    high = mid;
+                }
+            }
+
+            document.documentElement.style.fontSize = best.toFixed(2) + 'px';
+
+            const finalH = Math.max(card.offsetHeight, card.scrollHeight + 6);
+            if (finalH > availH + 2) {
+                viewport.style.overflowY = 'auto';
+                viewport.classList.remove('items-center');
+                viewport.classList.add('items-start');
+            } else {
+                viewport.style.overflowY = 'hidden';
+                viewport.classList.add('items-center');
+                viewport.classList.remove('items-start');
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else if (document.exitFullscreen) document.exitFullscreen();
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        window.addEventListener('resize', () => {
+            scheduleFit();
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            setTimeout(scheduleFit, 60);
+        });
+
+        window.onload = function () {
+            shuffleChoiceSlides();
+            const viewport = document.getElementById('slide-viewport');
+            if (window.ResizeObserver && viewport) {
+                const ro = new ResizeObserver(() => fitSlideToViewport());
+                ro.observe(viewport);
+            }
+            renderCurrentSlide();
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => scheduleFit());
+            }
+        };
+    </script>
+</body>
+</html>
